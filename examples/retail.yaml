@@ -1,0 +1,83 @@
+# A Saudi retailer: customers place orders, orders have lines, and many orders
+# are paid in installments, so one order can have several payments.
+tables:
+  customers:   {primary_key: customer_id}
+  orders:      {primary_key: order_id}
+  order_lines: {primary_key: line_id}
+  products:    {primary_key: product_id}
+  payments:    {primary_key: payment_id}
+
+relationships:
+  - orders.customer_id -> customers.customer_id
+  - order_lines.order_id -> orders.order_id
+  - order_lines.product_id -> products.product_id
+  - payments.order_id -> orders.order_id
+
+measures:
+  revenue:
+    table: order_lines
+    sql: "{quantity} * {unit_price}"
+    agg: sum
+    format: currency
+    label: {en: Revenue, ar: الإيرادات}
+  units:
+    table: order_lines
+    sql: quantity
+    agg: sum
+    format: integer
+    label: {en: Units sold, ar: الوحدات المباعة}
+  orders:
+    table: orders
+    agg: count
+    format: integer
+    label: {en: Orders, ar: الطلبات}
+  shipping_fees:
+    table: orders
+    sql: shipping_fee
+    agg: sum
+    format: currency
+    label: {en: Shipping fees, ar: رسوم الشحن}
+  collected:
+    table: payments
+    sql: amount
+    agg: sum
+    format: currency
+    label: {en: Cash collected, ar: المبالغ المحصلة}
+  customers:
+    table: customers
+    agg: count
+    format: integer
+    label: {en: Customers, ar: العملاء}
+  buyers:
+    table: orders
+    sql: customer_id
+    agg: count_distinct
+    format: integer
+    label: {en: Active buyers, ar: العملاء النشطون}
+
+dimensions:
+  city:
+    table: customers
+    sql: city
+    label: {en: City, ar: المدينة}
+  region:
+    table: customers
+    sql: region
+    label: {en: Region, ar: المنطقة}
+  channel:
+    table: orders
+    sql: channel
+    label: {en: Channel, ar: القناة}
+  order_month:
+    table: orders
+    sql: order_date
+    time_grain: month
+    label: {en: Month, ar: الشهر}
+  category:
+    table: products
+    sql: category
+    label: {en: Category, ar: الفئة}
+  payment_method:
+    table: payments
+    sql: method
+    label: {en: Payment method, ar: طريقة الدفع}
