@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qiyas"
+version = "0.1.0"
+description = "A metrics engine and report builder that cannot double count: define measures once, get fan-out-safe SQL, and render reports in English or Arabic."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Usman Ahmad"}]
+dependencies = ["pyyaml>=6"]
+keywords = ["semantic-layer", "metrics", "sql", "fan-trap", "chasm-trap", "business-intelligence", "reporting", "duckdb", "arabic", "rtl"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Database", "Topic :: Office/Business"]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/usmanbilytica/qiyas"
+
+[project.scripts]
+qiyas = "qiyas.cli:main"
+
+[tool.setuptools]
+packages = ["qiyas"]
+
+[tool.setuptools.package-data]
+qiyas = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
